@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "D:\\datasets",
+  "weights_dir": "D:\\AI_Interview_RAG-main\\weights",
+  "runs_dir": "D:\\AI_Interview_RAG-main\\runs",
+  "uuid": "5c9e08e140811fec1c6f5383f19d48e2373d32af620817e63150d7c0f2e1e274",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}
