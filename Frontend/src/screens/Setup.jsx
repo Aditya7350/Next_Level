@@ -44,7 +44,13 @@ function DeviceCheck({ interviewId, onBaselineVerified }) {
       canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
       const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.85));
       if (!blob) throw new Error("Could not capture photo.");
-      await api.setProctorBaseline(interviewId, blob);
+      const result = await api.setProctorBaseline(interviewId, blob);
+      if (result?.status === "unavailable") {
+        throw new Error("The server's camera checks are unavailable. Please contact the interview administrator.");
+      }
+      if (result?.status !== "ok" || result?.baseline_set !== true) {
+        throw new Error("The server did not confirm your reference photo. Please try again.");
+      }
       const thumb = URL.createObjectURL(blob);
       setBaselineThumb(thumb);
       setBaselineMsg("Candidate identity verified & locked.");
